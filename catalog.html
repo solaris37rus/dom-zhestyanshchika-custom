@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="Дом жестянщика. Каталог изделий со сменой размеров и интерактивным 3D-превью.">
-  <meta name="build" content="workbench-20261207-6">
+  <meta name="build" content="workbench-20261208-7">
   <title>Мастерская · Дом жестянщика</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="workbench.css?v=workbench-20261207-6">
-  <link rel="stylesheet" href="editions.css?v=workbench-20261207-6">
+  <link rel="stylesheet" href="workbench.css?v=workbench-20261208-7">
+  <link rel="stylesheet" href="editions.css?v=workbench-20261208-7">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-  <script type="module" src="workbench.mjs?v=workbench-20261207-6"></script>
+  <script type="module" src="workbench.mjs?v=workbench-20261208-7"></script>
 </head>
 <body data-edition="drawing">
   <header class="site-head">
@@ -25,18 +25,13 @@
   <main class="page">
     <header class="intro">
       <div><p class="intro-type">Мастерская</p><h1>Задание для мастерской</h1></div>
-      <p id="intro-copy">Начните с чертежа, фотографии или текстового описания.</p>
+      <p id="intro-copy">Подберите базовую модель, укажите размеры и покрытие, затем приложите эскиз или описание.</p>
     </header>
     <p id="app-status" role="status">Загружаем каталог…</p>
     <div id="workbench" class="workbench drawing-flow" hidden>
-<section id="attachments" class="brief-sheet" aria-labelledby="attach-title">
- <h2 id="attach-title">Исходные данные</h2>
- <label for="upload" id="drop-area" class="upload drawing-drop"><span>Перетащите сюда эскиз, фото или чертёж</span><span class="drop-button">Выбрать файл</span><input type="file" id="upload" accept="image/jpeg,image/png,image/webp,application/pdf,.dxf,.dwg,.svg"></label>
- <p id="file-info" role="status">JPG, PNG, WEBP, PDF, DXF, DWG или SVG · до 25 МБ</p>
- <div class="attached-media"><img id="attachment-preview" hidden alt="Превью вашего вложения"><button type="button" id="remove-file" hidden>Убрать файл</button></div>
- <label class="task-note">Что нужно изготовить<textarea id="task-note" rows="6" maxlength="1500" placeholder="Например, колпак для кирпичного столба. Размеры и места крепления отмечены на эскизе."></textarea></label>
- <section class="drawing-model-choice"><div><h3>Базовая 3D-форма</h3><p>По желанию. Выберите близкую форму и укажите размеры.</p></div><button id="drawing-use-model" type="button" aria-controls="drawing-model" aria-expanded="false">Выбрать форму</button></section>
- <div id="drawing-model" hidden><section id="selection" class="panel selection" aria-labelledby="selection-title">
+<div class="drawing-form">
+<header class="flow-head"><p id="flow-progress" tabindex="-1"></p><nav class="wizard-steps" aria-label="Шаги подбора" id="steps" hidden></nav></header>
+<section id="selection" class="panel selection" aria-labelledby="selection-title">
         <div class="panel-head"><h2 id="selection-title">Базовая форма</h2><button id="all-models" type="button">Все изделия</button></div>
         <div class="filter-tools" id="filters" hidden>
           <label><span>Поиск</span><input type="search" id="search" placeholder="Название, размер, RAL или SKU"></label>
@@ -46,18 +41,26 @@
         <p id="result-count" class="muted" hidden></p>
         <div id="models" class="products"></div>
         <button type="button" id="more" hidden>Показать ещё</button>
-      </section><section id="settings" class="panel settings" aria-label="Параметры изделия">
+      </section>
+<section id="settings" class="panel settings" aria-label="Параметры изделия">
         <section id="dimension-block"><h2>Размер</h2><p class="muted" id="dimension-tip">Допустимый диапазон указан под каждым полем.</p>
           <div class="presets" id="presets"></div><div id="dimensions" class="fields"></div></section>
         <section id="finish-block"><h2>Покрытие и количество</h2><div id="finishes" class="swatches" role="group" aria-label="Цвет покрытия"></div><p id="finish-name" class="muted"></p>
           <div class="fields close-fields"><label id="thickness-field">Толщина листа<select id="thickness"><option value="">По спецификации</option><option value="0.45">0,45 мм</option><option value="0.5">0,50 мм</option><option value="0.7">0,70 мм</option><option value="1">1,00 мм</option></select></label>
           <label>Количество, шт.<input id="qty" type="number" min="1" max="99" step="1" value="1" inputmode="numeric"></label></div>
         </section>
-        <section id="review-block" hidden><h2>Проверьте комплектацию</h2><p>Размеры, покрытие и количество указаны в сводке. Черновик можно скачать.</p></section>
+        <section id="attachments" class="brief-sheet" aria-labelledby="attach-title" hidden>
+ <h2 id="attach-title">Эскиз и описание</h2>
+ <p>Приложите фото или чертёж, если есть. Файл остаётся на вашем устройстве, а 3D показывает выбранную базовую форму.</p>
+ <label for="upload" id="drop-area" class="upload drawing-drop"><span>Перетащите сюда эскиз, фото или чертёж</span><span class="drop-button">Выбрать файл</span><input type="file" id="upload" accept="image/jpeg,image/png,image/webp,application/pdf,.dxf,.dwg,.svg"></label>
+ <p id="file-info" role="status">JPG, PNG, WEBP, PDF, DXF, DWG или SVG · до 25 МБ</p>
+ <div class="attached-media"><img id="attachment-preview" hidden alt="Превью вашего вложения"><button type="button" id="remove-file" hidden>Убрать файл</button></div>
+ <label class="task-note">Что нужно изготовить<textarea id="task-note" rows="4" maxlength="1500" placeholder="Например, на эскизе отмечены места крепления."></textarea></label>
+</section><section id="review-block" hidden><h2>Проверьте комплектацию</h2><p>Проверьте комплектацию и данные задания. Из черновика можно отдельно сохранить приложенный файл.</p></section>
         <div class="step-actions" id="step-actions" hidden><button id="back" type="button">Назад</button><button class="primary" id="next" type="button">Далее</button></div>
         <p id="validation" class="validation" role="status" hidden></p>
-      </section></div>
-</section>
+      </section>
+</div>
 <aside id="preview" class="preview panel" aria-labelledby="preview-title">
         <div class="viewer-wrap"><div class="stage-head"><h2 id="preview-title">3D-превью</h2><span id="renderer-label">Ориентировочная форма</span></div>
         <div id="stage"><p id="stage-note" role="status">Готовим модель…</p></div>
@@ -65,14 +68,14 @@
           <button data-view="front" type="button">3/4</button><button data-view="elevation" type="button">Спереди</button><button data-view="top" type="button">Сверху</button>
           <button data-view="side" type="button">Сбоку</button><button data-view="out" type="button" aria-label="Уменьшить масштаб">−</button><button data-view="in" type="button" aria-label="Увеличить масштаб">+</button>
         </div>
-        </div><div class="recap"><h2 class="draft-title">Черновик заявки</h2><p id="drawing-ready" role="status">Приложите файл или добавьте описание.</p>
+        </div><div class="recap"><p id="drawing-ready" role="status"></p>
           <div class="product-meta" id="product-meta"></div><h2 id="product-name"></h2>
           <p class="muted" id="product-detail" hidden></p>
           <dl id="summary"></dl>
           <div id="photos" hidden></div>
           <div id="source-links" class="source-links"></div>
           <p id="price-info" class="price-info"></p>
-          <div class="recap-actions"><button class="primary" id="request" type="button"></button><button id="add-position" type="button" hidden>Добавить позицию</button></div>
+          <div class="recap-actions"><button class="primary" id="request" type="button" hidden></button></div>
           <p class="muted" id="recap-help">Демо. Черновики сохраняются локально.</p>
         </div>
       </aside>
